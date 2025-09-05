@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import logoImage from "@assets/image_1757105061672.png";
 
 export default function Landing() {
   return (
@@ -9,9 +10,12 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <i className="fas fa-heartbeat text-white text-lg"></i>
-              </div>
+              <img 
+                src={logoImage} 
+                alt="JalSatark Logo" 
+                className="w-12 h-12 object-contain"
+                data-testid="img-logo-header"
+              />
               <div>
                 <h1 className="text-xl font-bold text-foreground">JalSatark</h1>
                 <p className="text-sm text-muted-foreground">Community Health Monitoring</p>
@@ -24,8 +28,13 @@ export default function Landing() {
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center">
-          <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-8">
-            <i className="fas fa-shield-alt text-white text-4xl"></i>
+          <div className="w-32 h-32 flex items-center justify-center mx-auto mb-8">
+            <img 
+              src={logoImage} 
+              alt="JalSatark Logo" 
+              className="w-full h-full object-contain"
+              data-testid="img-logo-hero"
+            />
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">

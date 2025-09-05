@@ -6,6 +6,7 @@ import DiseaseReportForm from "@/components/disease-report-form";
 import DashboardWidgets from "@/components/dashboard-widgets";
 import { useQuery } from "@tanstack/react-query";
 import { isUnauthorizedError } from "@/lib/authUtils";
+import logoImage from "@assets/image_1757105061672.png";
 
 export default function Dashboard() {
   const { toast } = useToast();
@@ -58,9 +59,12 @@ export default function Dashboard() {
           <div className="flex justify-between items-center h-16">
             {/* Logo and Title */}
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <i className="fas fa-heartbeat text-white text-lg"></i>
-              </div>
+              <img 
+                src={logoImage} 
+                alt="JalSatark Logo" 
+                className="w-12 h-12 object-contain"
+                data-testid="img-logo-dashboard"
+              />
               <div>
                 <h1 className="text-xl font-bold text-foreground">JalSatark</h1>
                 <p className="text-sm text-muted-foreground">Community Health Monitoring</p>
