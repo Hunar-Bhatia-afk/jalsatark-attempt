@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import logoImage from "@assets/image_1757105061672.png";
+import logoImage from "@assets/image-removebg-preview_1757105199659.png";
 
 export default function Landing() {
   return (
@@ -13,7 +13,7 @@ export default function Landing() {
               <img 
                 src={logoImage} 
                 alt="JalSatark Logo" 
-                className="w-12 h-12 object-contain"
+                className="w-10 h-10 object-contain"
                 data-testid="img-logo-header"
               />
               <div>
@@ -32,7 +32,7 @@ export default function Landing() {
             <img 
               src={logoImage} 
               alt="JalSatark Logo" 
-              className="w-full h-full object-contain"
+              className="w-28 h-28 object-contain"
               data-testid="img-logo-hero"
             />
           </div>

@@ -6,7 +6,7 @@ import DiseaseReportForm from "@/components/disease-report-form";
 import DashboardWidgets from "@/components/dashboard-widgets";
 import { useQuery } from "@tanstack/react-query";
 import { isUnauthorizedError } from "@/lib/authUtils";
-import logoImage from "@assets/image_1757105061672.png";
+import logoImage from "@assets/image-removebg-preview_1757105199659.png";
 
 export default function Dashboard() {
   const { toast } = useToast();
@@ -62,7 +62,7 @@ export default function Dashboard() {
               <img 
                 src={logoImage} 
                 alt="JalSatark Logo" 
-                className="w-12 h-12 object-contain"
+                className="w-10 h-10 object-contain"
                 data-testid="img-logo-dashboard"
               />
               <div>
