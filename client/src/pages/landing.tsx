@@ -36,6 +36,40 @@ export default function Landing() {
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India
           </p>
+
+          {/* App Bio Section */}
+          <div className="bg-card rounded-lg p-8 mb-8 max-w-4xl mx-auto border border-border shadow-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="text-left">
+                <h2 className="text-2xl font-bold text-foreground mb-4 flex items-center">
+                  <i className="fas fa-info-circle text-primary mr-3"></i>
+                  About JalSatark
+                </h2>
+                <p className="text-muted-foreground mb-4">
+                  JalSatark empowers rural communities in Northeast India to combat water-borne diseases through early detection and community-driven health monitoring. Our platform enables healthcare workers and community members to report disease symptoms, track outbreaks, and receive timely health alerts.
+                </p>
+                <p className="text-muted-foreground">
+                  By combining location-based reporting with multilingual support, we bridge the gap between rural communities and healthcare authorities, enabling faster response times and better health outcomes.
+                </p>
+              </div>
+              
+              <div className="text-left">
+                <h3 className="text-xl font-bold text-foreground mb-4 flex items-center">
+                  <i className="fas fa-droplet text-secondary mr-3"></i>
+                  Water-Borne Disease Challenge
+                </h3>
+                <p className="text-muted-foreground mb-4">
+                  Water-borne diseases like cholera, typhoid, and diarrhea affect millions in rural India annually. Limited healthcare infrastructure and delayed reporting often lead to preventable outbreaks.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="bg-destructive/10 text-destructive px-3 py-1 rounded-full text-sm">Cholera</span>
+                  <span className="bg-destructive/10 text-destructive px-3 py-1 rounded-full text-sm">Typhoid</span>
+                  <span className="bg-destructive/10 text-destructive px-3 py-1 rounded-full text-sm">Diarrhea</span>
+                  <span className="bg-destructive/10 text-destructive px-3 py-1 rounded-full text-sm">Hepatitis A</span>
+                </div>
+              </div>
+            </div>
+          </div>
           
           <Button 
             size="lg" 
