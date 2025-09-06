@@ -16,6 +16,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { isUnauthorizedError } from "@/lib/authUtils";
 
 const diseaseReportSchema = z.object({
+  fullName: z.string().min(1, "Please enter your full name"),
+  age: z.string().min(1, "Please enter your age"),
+  gender: z.string().min(1, "Please enter your gender"),
+  phone: z.string().min(1, "Please enter your phone number"),
   diseaseType: z.string().min(1, "Please select a disease type"),
   symptoms: z.array(z.string()).min(1, "Please select at least one symptom"),
   dateOfOnset: z.string().min(1, "Please select the date of onset"),
@@ -49,6 +53,10 @@ export default function DiseaseReportForm() {
   const form = useForm<z.infer<typeof diseaseReportSchema>>({
     resolver: zodResolver(diseaseReportSchema),
     defaultValues: {
+      fullName: user ? `${user.firstName || ""} ${user.lastName || ""}`.trim() : "",
+      age: user?.age || "",
+      gender: user?.gender || "",
+      phone: user?.phone || "",
       diseaseType: "",
       symptoms: [],
       dateOfOnset: "",
@@ -59,8 +67,11 @@ export default function DiseaseReportForm() {
     mutationFn: async (data: z.infer<typeof diseaseReportSchema>) => {
       const reportData = {
         ...data,
+        age: Number(data.age), // ensure age is a number
         dateOfOnset: new Date(data.dateOfOnset).toISOString(),
+        location, // include location from state
       };
+
       return await apiRequest("POST", "/api/disease-reports", reportData);
     },
     onSuccess: () => {
@@ -154,51 +165,67 @@ export default function DiseaseReportForm() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             {/* Personal Information */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Full Name</label>
-                <Input 
-                  value={(user as any)?.firstName ? `${(user as any).firstName} ${(user as any).lastName || ''}`.trim() : (user as any)?.email || ""}
-                  disabled
-                  data-testid="input-full-name"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Age</label>
-                <Input 
-                  type="number" 
-                  value={(user as any)?.age || ""}
-                  disabled
-                  placeholder="Update in profile"
-                  data-testid="input-age"
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Full Name</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Enter your full name" data-testid="input-full-name" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="age"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Age</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} placeholder="Enter your age" data-testid="input-age" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Gender</label>
-                <Input 
-                  value={(user as any)?.gender || ""}
-                  disabled
-                  placeholder="Update in profile"
-                  data-testid="input-gender"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
-                <Input 
-                  value={(user as any)?.phone || ""}
-                  disabled
-                  placeholder="Update in profile"
-                  data-testid="input-phone"
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Gender</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Enter your gender" data-testid="input-gender" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Phone Number</FormLabel>
+                    <FormControl>
+                      <Input {...field} placeholder="Enter your phone number" data-testid="input-phone" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
             {/* Disease Information */}
             <div className="border-t border-border pt-6">
               <h3 className="text-lg font-medium text-foreground mb-4">Disease Information</h3>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
@@ -224,7 +251,7 @@ export default function DiseaseReportForm() {
                     </FormItem>
                   )}
                 />
-                
+
                 <FormField
                   control={form.control}
                   name="dateOfOnset"
@@ -232,11 +259,7 @@ export default function DiseaseReportForm() {
                     <FormItem>
                       <FormLabel>Date of Onset</FormLabel>
                       <FormControl>
-                        <Input 
-                          type="date" 
-                          {...field} 
-                          data-testid="input-date-onset"
-                        />
+                        <Input type="date" {...field} data-testid="input-date-onset" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -295,7 +318,7 @@ export default function DiseaseReportForm() {
             {/* Location and ID Proof */}
             <div className="border-t border-border pt-6">
               <h3 className="text-lg font-medium text-foreground mb-4">Location & Verification</h3>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Location</label>
@@ -323,7 +346,7 @@ export default function DiseaseReportForm() {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">Click to auto-detect current location</p>
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Government ID Proof</label>
                   <FileUpload />
