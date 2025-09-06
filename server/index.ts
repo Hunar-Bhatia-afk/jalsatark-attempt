@@ -64,6 +64,6 @@ app.use((req, res, next) => {
     },
     () => {
       log(`🚀 Server running on http://localhost:${port}`);
-    }
+    },
   );
 })();
